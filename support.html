@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NoiseGuard（噪音哨兵）技术支持 · Support</title>
+  <style>
+    :root { color-scheme: dark; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; background: #0d0f14; color: #e6e8ec; margin: 0; padding: 32px 20px; line-height: 1.75; }
+    .container { max-width: 780px; margin: 0 auto; background: #161922; border: 1px solid #262b38; border-radius: 16px; padding: 32px; }
+    h1 { color: #ff564e; margin-top: 0; font-size: 26px; }
+    h2 { color: #ffffff; font-size: 18px; margin-top: 26px; }
+    .card { background: #1e222e; border: 1px solid #30374a; border-radius: 10px; padding: 16px; margin: 14px 0; }
+    a { color: #ff7870; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>噪音哨兵（NoiseGuard）技术支持 · Support</h1>
+
+    <div class="card">
+      <strong>推荐夜间摆放姿势（Best Overnight Setup）：</strong><br />
+      1. 睡前为手机接上电源充电器；<br />
+      2. 在安静状态下点击一次「5秒校准底噪」；<br />
+      3. 点击「开启夜间哨兵值守」进入纯黑 OLED 极暗屏保，将手机麦克风朝上靠近承重墙或床头柜放置。
+    </div>
+
+    <h2>常见问题（FAQ）</h2>
+    <div class="card">
+      <strong>Q：为什么空调/风扇一直响，不会反复误触发？</strong><br />
+      A：NoiseGuard 采用 60 秒滑动中位数动态基线算法，平稳的环境声会自动融入基线；仅当发生相对基线突增或 60–300Hz 低频撞击突刺且持续超 0.3 秒时才会回溯捕获。
+    </div>
+    <div class="card">
+      <strong>Q：切换「低频增强轨」会破坏原始证据文件的真实性吗？</strong><br />
+      A：不会。低频增强仅在播放输出端通过 <code>AVAudioUnitEQ</code> 实时处理，原始 <code>.wav</code> / <code>.mp4</code> 文件严格只读且附带 SHA-256 防篡改指纹校验。
+    </div>
+    <div class="card">
+      <strong>Q：30 天维权护航卡会自动续费吗？</strong><br />
+      A：绝不自动续费。30 天护航卡采用非续期购买，到期自动恢复免费版；如需长期使用可选择一次买断的永久 Pro 版。
+    </div>
+
+    <h2>合规声明（Legal Notice）</h2>
+    <p>本应用提供的分贝数值受手机麦克风硬件限制，仅供日常参考与辅助记录，不替代具备 CMA 资质的法定环境检测报告；请依法依规通过友好沟通、物业协调、12345 市民热线或报警渠道理性维权。</p>
+
+    <h2>联系我们（Contact）</h2>
+    <p>技术支持邮箱：<a href="mailto:support@matrixloom.com">support@matrixloom.com</a><br />
+       隐私政策：<a href="./privacy.html">privacy.html</a> · 服务条款：<a href="./terms.html">terms.html</a></p>
+  </div>
+</body>
+</html>
