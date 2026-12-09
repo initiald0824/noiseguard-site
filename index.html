@@ -1,42 +1,411 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NoiseGuard（噪音哨兵）— 卧室版行车记录仪</title>
+  <title>NoiseGuard — Bedroom Dashcam for Upstairs Noise</title>
+  <meta name="description" content="15-second pre-roll noise logger for iPhone. Captures 60–300Hz footsteps & thuds on-device with dual-track playback, overnight protection, and PDF/ZIP communication logs." />
   <style>
-    :root { color-scheme: dark; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; background: #0b0d12; color: #eef0f4; margin: 0; padding: 48px 20px; line-height: 1.75; }
-    .wrap { max-width: 780px; margin: 0 auto; background: #141821; border: 1px solid #252b39; border-radius: 20px; padding: 40px 32px; }
-    .badge { display: inline-block; background: rgba(255, 86, 78, 0.16); color: #ff6b63; padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; }
-    h1 { font-size: 32px; margin: 14px 0 8px; }
-    p.sub { color: #9aa3b2; font-size: 16px; margin-top: 0; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin: 28px 0; }
-    .card { background: #1c212e; border: 1px solid #2b3244; border-radius: 12px; padding: 16px; }
-    .card strong { display: block; color: #fff; margin-bottom: 6px; }
-    .card span { color: #9aa3b2; font-size: 13px; }
-    .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-    .links a { color: #fff; background: #23293a; border: 1px solid #353e56; padding: 10px 16px; border-radius: 10px; text-decoration: none; font-size: 14px; font-weight: 500; }
-    .links a:hover { border-color: #ff564e; color: #ff7870; }
-    footer { margin-top: 28px; color: #757e8f; font-size: 12px; }
+    :root {
+      color-scheme: dark;
+      --bg: #0b0d12;
+      --surface: #141821;
+      --card: #1b202d;
+      --border: #283042;
+      --text: #eef1f7;
+      --muted: #98a2b3;
+      --accent: #ff564e;
+      --accent-soft: rgba(255, 86, 78, 0.14);
+      --cyan: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "PingFang TC", "Hiragino Sans", "Apple SD Gothic Neo", "Helvetica Neue", sans-serif;
+      background: radial-gradient(circle at top center, #161d2c 0%, var(--bg) 52%);
+      color: var(--text);
+      margin: 0;
+      padding: 28px 18px 56px;
+      line-height: 1.72;
+    }
+    .wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 32px 28px 36px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-soft);
+      color: #ff7972;
+      border: 1px solid rgba(255, 86, 78, 0.28);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+    }
+    .lang-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .lang-btn {
+      appearance: none;
+      background: #1d2331;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .lang-btn:hover { color: #fff; border-color: #465370; }
+    .lang-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    h1 {
+      font-size: clamp(28px, 4.5vw, 40px);
+      line-height: 1.2;
+      margin: 0 0 12px;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 16px;
+      margin: 0 0 24px;
+      max-width: 720px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .cta-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(255, 86, 78, 0.3);
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .cta-primary:hover { transform: translateY(-1px); opacity: 0.94; }
+    .cta-meta {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 14px;
+      margin: 24px 0;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .card-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--cyan);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+    .card h2 {
+      font-size: 16px;
+      margin: 0 0 6px;
+      color: #fff;
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13.5px;
+      line-height: 1.62;
+    }
+    .notice {
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin: 26px 0 24px;
+    }
+    .notice strong {
+      display: block;
+      color: #bae6fd;
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+    .notice p {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 13px;
+      line-height: 1.65;
+    }
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+    .links a {
+      color: #eef1f7;
+      background: #202636;
+      border: 1px solid #323c54;
+      padding: 10px 16px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    .links a:hover { border-color: var(--accent); color: #ff8b85; }
+    footer {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      color: #778296;
+      font-size: 12.5px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    footer a { color: #9aa7bd; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    @media (max-width: 560px) {
+      .wrap { padding: 22px 18px 26px; border-radius: 18px; }
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <span class="badge">iOS 17+ · 100% On-Device · MatrixLoom</span>
-    <h1>噪音哨兵 · NoiseGuard</h1>
-    <p class="sub">卧室版行车记录仪 — 原始低频拾音、15 秒循环回溯、双轨低频增强回放、NTP 授时水印与 PDF/ZIP 维权取证报告。</p>
-    <div class="grid">
-      <div class="card"><strong>原始低频拾音</strong><span>启用 iOS Measurement 模式，绕过人声降噪，完整留存 60–300Hz 楼板震动声。</span></div>
-      <div class="card"><strong>15 秒循环回溯</strong><span>动态基线吸收空调底噪，突发异响瞬间自动拼接前 15 秒原声或带水印视频。</span></div>
-      <div class="card"><strong>100% 纯本地零上传</strong><span>无云端服务器、无广告、拒绝套路自动续费，SHA-256 防篡改原件仅存于本机。</span></div>
+    <div class="topbar">
+      <span class="badge" id="badge">iOS 17+ · 100% On-Device · No Subscriptions</span>
+      <div class="lang-bar" role="group" aria-label="Language selector">
+        <button class="lang-btn" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="zh-Hans">简体中文</button>
+        <button class="lang-btn" data-lang="zh-Hant">繁體中文</button>
+        <button class="lang-btn" data-lang="ja">日本語</button>
+        <button class="lang-btn" data-lang="ko">한국어</button>
+      </div>
     </div>
+
+    <h1 id="title">NoiseGuard — Bedroom Dashcam</h1>
+    <p class="subtitle" id="subtitle"></p>
+
+    <div class="cta-row">
+      <a class="cta-primary" id="cta" href="https://apps.apple.com/app/id6843879443" target="_blank" rel="noopener">Download on the App Store</a>
+      <span class="cta-meta" id="ctaMeta"></span>
+    </div>
+
+    <div class="grid" id="cards"></div>
+
+    <div class="notice">
+      <strong id="noticeTitle"></strong>
+      <p id="noticeBody"></p>
+    </div>
+
     <div class="links">
-      <a href="./privacy.html">隐私政策 · Privacy Policy</a>
-      <a href="./support.html">技术支持 · Support &amp; FAQ</a>
-      <a href="./terms.html">使用条款 · Terms of Use</a>
+      <a id="linkPrivacy" href="./privacy.html"></a>
+      <a id="linkSupport" href="./support.html"></a>
+      <a id="linkTerms" href="./terms.html"></a>
     </div>
-    <footer>© 2026 MatrixLoom · Contact: support@matrixloom.com</footer>
+
+    <footer>
+      <span id="footerCopy">© 2026 MatrixLoom · NoiseGuard</span>
+      <span>Contact: <a href="mailto:support@matrixloom.com">support@matrixloom.com</a></span>
+    </footer>
   </div>
+
+  <script>
+    const I18N = {
+      "en": {
+        htmlLang: "en",
+        docTitle: "NoiseGuard — Bedroom Dashcam for Upstairs Noise",
+        badge: "iOS 17+ · 100% On-Device · No Auto-Renewals",
+        title: "NoiseGuard — Bedroom Dashcam",
+        subtitle: "Automatically captures the 15 seconds BEFORE sudden upstairs footsteps, thuds, or furniture drags happen — raw low-frequency audio, dual-track playback, overnight protection, and clean PDF/ZIP communication logs.",
+        cta: "Download on the App Store",
+        ctaMeta: "Free core recording · Optional one-time pass or Lifetime Pro · Zero subscriptions",
+        cards: [
+          { tag: "Pre-Roll", title: "15-Second Loopback Capture", body: "Continuously buffers in memory and retroactively stitches the 15 seconds before a sudden thud so you never miss fleeting nighttime disturbances." },
+          { tag: "60–300Hz", title: "Raw Low-Frequency Audio", body: "Uses iOS Measurement mode to bypass voice noise-cancellation that strips out ceiling thuds, heel strikes, and bass vibrations." },
+          { tag: "Dual-Track", title: "Raw Original + Audition Boost", body: "Review quiet thuds clearly with real-time low-frequency enhancement while keeping the unedited raw WAV/MOV file strictly untouched." },
+          { tag: "Overnight", title: "Thermal & Battery Protection", body: "OLED anti-burn-in dark guard, automatic video-to-audio downgrade under heat or low battery, and safe flush on phone calls or alarms." },
+          { tag: "Reports", title: "PDF & ZIP Communication Logs", body: "Export chronological event tables with SHA-256 file hashes and NTP reference timestamps for clear, calm discussions with landlords or property managers." },
+          { tag: "Privacy", title: "100% On-Device, Zero Cloud", body: "No accounts, no cloud uploads, no ads, and no tracking SDKs. All recordings and logs remain exclusively inside your iPhone." }
+        ],
+        noticeTitle: "Honest Technical Notice",
+        noticeBody: "Relative decibel readings and low-frequency charts are captured via your iPhone's built-in microphone for personal logging and property communication reference only. They are not a substitute for a calibrated Class-1 sound level meter, accredited acoustic testing, or official notarization.",
+        privacy: "Privacy Policy",
+        support: "Support & FAQ",
+        terms: "Terms of Use"
+      },
+      "zh-Hans": {
+        htmlLang: "zh-CN",
+        docTitle: "噪音哨兵（NoiseGuard）— 卧室版行车记录仪",
+        badge: "iOS 17+ · 100% 纯本地 · 拒绝自动续费",
+        title: "噪音哨兵 · NoiseGuard",
+        subtitle: "像行车记录仪一样默默守护卧室：声响一出现，自动把前 15 秒原声或带参考时间水印的视频一并锁存。原始低频拾音、双轨回放、整夜温控护航与 PDF/ZIP 沟通记录报告，全程纯本地零上传。",
+        cta: "前往 App Store 下载",
+        ctaMeta: "核心监控免费使用 · 可选 30 天畅享包或永久买断 · 无任何自动续费",
+        cards: [
+          { tag: "15 秒回溯", title: "突发异响前 15 秒自动拼接", body: "动态吸收空调与风扇底噪，撞击声或拖拽声瞬间触发时自动拼回前 15 秒，不再因为来不及按录制而错过。" },
+          { tag: "60–300Hz", title: "原始低频拾音模式", body: "启用 iOS Measurement 原始录音模式，绕开系统人声降噪对脚步咚咚声与楼板共振的削弱。" },
+          { tag: "双轨区分", title: "原始原件 + 试听增强分离", body: "回放时可开启低频增强听清细节，但始终与未修饰的原始 WAV/MOV 文件严格分离，导出默认附带原始原件。" },
+          { tag: "整夜守护", title: "过热降级与防烧屏护航", body: "极黑防烧屏界面、机身升温或低电量时自动平滑降级为纯音频、来电与闹钟中断后安全落盘并自动恢复。" },
+          { tag: "沟通记录", title: "PDF / ZIP 噪音留痕报告", body: "一键整理时间线表格、频段摘要、SHA-256 完整性校验与 NTP 参考时间，便于与物业或邻居理性沟通。" },
+          { tag: "隐私优先", title: "100% 本机存储，零云端上传", body: "无需注册账号，无云端服务器、无广告、无第三方追踪 SDK，所有音视频记录仅存于你的 iPhone。" }
+        ],
+        noticeTitle: "说明与边界提示",
+        noticeBody: "本应用基于消费级 iPhone 麦克风进行相对声级估算与事件留痕，所生成的 PDF/ZIP 噪音留痕与沟通报告、SHA-256 哈希及 NTP 参考时间仅用于个人记录与物业/邻里沟通参考，不构成专业 1 级声级计检定、CMA 检测报告或官方公证意见。",
+        privacy: "隐私政策",
+        support: "技术支持与 FAQ",
+        terms: "使用条款"
+      },
+      "zh-Hant": {
+        htmlLang: "zh-Hant",
+        docTitle: "噪音哨兵（NoiseGuard）— 臥室版行車記錄器",
+        badge: "iOS 17+ · 100% 本機處理 · 無自動續訂",
+        title: "噪音哨兵 · NoiseGuard",
+        subtitle: "如同行車記錄器般在臥室默默守護：突發腳步重擊或拖拉聲響起瞬間，自動將前 15 秒原音或參考時間浮水印影片一併留存。原始低頻收音、雙軌回放、整夜溫控護航與 PDF/ZIP 溝通紀錄報告，全程純本機不上傳。",
+        cta: "前往 App Store 下載",
+        ctaMeta: "核心監測免費 · 可選 30 天暢享包或永久買斷 · 絕無自動續訂",
+        cards: [
+          { tag: "15 秒回溯", title: "突發異響前 15 秒自動補錄", body: "動態適應冷氣與電扇底噪，樓板撞擊或拉椅聲響起瞬間自動拼接前 15 秒，不再來不及按錄影。" },
+          { tag: "60–300Hz", title: "原始低頻收音模式", body: "採用 iOS Measurement 原始收音模式，避開系統通話降噪對低頻腳步與樓板震動的壓縮。" },
+          { tag: "雙軌分離", title: "原始檔案與試聽增強分離", body: "重播時可即時開啟低頻增強聽清細節，同時完整保留未經修飾的原始 WAV/MOV 檔案供匯出核對。" },
+          { tag: "整夜守護", title: "過熱保護與防烙印黑屏", body: "OLED 極黑防烙印畫面，機身發熱或低電量自動降級為純音訊，來電與鬧鐘中斷後安全落盤並續錄。" },
+          { tag: "溝通報告", title: "PDF / ZIP 噪音留痕報告", body: "彙整完整時間軸、頻段摘要、SHA-256 檔案雜湊值與 NTP 參考時間，協助與管委會或鄰居理性溝通。" },
+          { tag: "隱私至上", title: "100% 純本機，零雲端上傳", body: "免註冊帳號、無雲端伺服器、無廣告、無第三方追蹤，所有錄音錄影皆完全保留於您的 iPhone。" }
+        ],
+        noticeTitle: "技術邊界與免責說明",
+        noticeBody: "本應用係利用消費級 iPhone 麥克風進行相對音量紀錄與事件留痕，產出之 PDF/ZIP 溝通報告、SHA-256 校驗與 NTP 參考時間僅供個人紀錄與社區管委會溝通參考，不替代校正級噪音計、專業聲學檢測或官方公證。",
+        privacy: "隱私權政策",
+        support: "技術支援與 FAQ",
+        terms: "使用條款"
+      },
+      "ja": {
+        htmlLang: "ja",
+        docTitle: "NoiseGuard（騒音ガード）— 寝室のドライブレコーダー",
+        badge: "iOS 17+ · 100% 端末内完結 · サブスクなし",
+        title: "NoiseGuard · 騒音ガード",
+        subtitle: "上の階からの足音やドスンという衝撃音が鳴った瞬間、さかのぼって直前15秒を自動保存。60–300Hz低音収音、オリジナル／聴き取り強調の2トラック再生、夜間発熱保護、管理会社への相談向けPDF/ZIPレポートまでiPhone内で完結します。",
+        cta: "App Store でダウンロード",
+        ctaMeta: "基本記録は無料 · 30日パスまたは買い切りPro · 自動更新サブスク一切なし",
+        cards: [
+          { tag: "15秒遡り", title: "衝撃音の直前15秒を自動保存", body: "エアコン等の生活音を自動学習し、突発的な足音や物音を検知した瞬間に直前15秒を遡って結合保存します。" },
+          { tag: "60–300Hz", title: "低音・振動に特化した生録音", body: "iOSのMeasurementモードにより音声向けノイズ除去を回避し、床衝撃音や低周波の響きをありのまま記録します。" },
+          { tag: "2トラック", title: "原本保持 ＋ 聴き取り強調再生", body: "再生時は低音ブーストで小さな物音も確認でき、元のWAV/MOV原本ファイル自体は一切改変せず保持します。" },
+          { tag: "夜間保護", title: "発熱・バッテリー・焼付き対策", body: "OLED暗転ガードに加え、発熱や低残量時は音声のみへ安全に自動切替。着信やアラーム時も途中保存して復帰します。" },
+          { tag: "相談資料", title: "PDF / ZIP 騒音ログ出力", body: "時系列ログ、周波数サマリー、SHA-256ハッシュ、NTP参照時刻をまとめた資料で管理会社への相談をスムーズに。" },
+          { tag: "完全ローカル", title: "クラウド送信ゼロのプライバシー設計", body: "アカウント登録不要・クラウド保存なし・広告や追跡SDKなし。すべての記録はあなたのiPhone内だけに保存されます。" }
+        ],
+        noticeTitle: "技術的な仕様と免責事項",
+        noticeBody: "本アプリの相対デシベル値・周波数表示・PDF/ZIPログ（SHA-256およびNTP参照時刻を含む）は、iPhone内蔵マイクを用いた個人記録および管理会社・近隣との冷静な相談のための参考資料です。検定付き騒音計による公式測定や法的鑑定・公証の代替となるものではありません。",
+        privacy: "プライバシーポリシー",
+        support: "サポート・FAQ",
+        terms: "利用規約"
+      },
+      "ko": {
+        htmlLang: "ko",
+        docTitle: "NoiseGuard (소음 가드) — 침실용 블랙박스",
+        badge: "iOS 17+ · 100% 기기 내 처리 · 자동결제 없음",
+        title: "NoiseGuard · 소음 가드",
+        subtitle: "갑작스러운 윗집 발망치와 쿵쿵 소리가 울리는 순간, 직전 15초까지 자동으로 되감아 저장합니다. 60–300Hz 저주파 원음 수음, 원음/청취 강화 듀얼 트랙, 밤샘 발열 보호, 관리사무소 소통용 PDF/ZIP 리포트까지 모두 내 아이폰 안에서만 처리됩니다.",
+        cta: "App Store에서 다운로드",
+        ctaMeta: "핵심 녹음 무료 · 30일 패스 또는 평생 소장 Pro · 자동갱신 구독 없음",
+        cards: [
+          { tag: "15초 역추적", title: "충격음 직전 15초 자동 결합", body: "에어컨·공기청정기 배경소음은 기준선으로 흡수하고, 발망치나 가구 끄는 소리가 나면 직전 15초를 자동으로 이어 붙여 저장합니다." },
+          { tag: "60–300Hz", title: "저주파 원음 측정 모드", body: "iOS Measurement 모드로 통화용 노이즈 캔슬링을 우회해, 기존 녹음기에서 깎여 나가던 쿵쿵 진동음을 선명하게 남깁니다." },
+          { tag: "듀얼 트랙", title: "원본 보존 + 저주파 청취 강화", body: "재생 시 저주파 강화로 미세한 울림을 쉽게 확인하되, 원본 WAV/MOV 파일은 단 1비트도 수정하지 않고 분리 보관합니다." },
+          { tag: "밤샘 보호", title: "발열·배터리·번인 자동 보호", body: "OLED 번인 방지 다크 가드와 발열·저전력 시 자동 오디오 전환, 전화·알람 중단 시 안전 저장 및 자동 복구를 지원합니다." },
+          { tag: "소통 리포트", title: "PDF / ZIP 소음 기록 리포트", body: "시간대별 이벤트 목록, SHA-256 무결성 해시, NTP 기준 시각을 정리해 관리사무소나 이웃과의 차분한 소통 자료로 활용하세요." },
+          { tag: "100% 로컬", title: "클라우드 업로드 없는 프라이버시", body: "회원가입, 외부 서버, 광고, 추적 SDK가 전혀 없습니다. 모든 녹음과 영상 기록은 오직 사용자 기기 안에만 저장됩니다." }
+        ],
+        noticeTitle: "정확한 안내 및 유의사항",
+        noticeBody: "본 앱의 상대 데시벨 수치, 주파수 차트 및 PDF/ZIP 소통 리포트(SHA-256 해시·NTP 기준 시각 포함)는 소비자용 iPhone 마이크 기반의 개인 기록 및 관리사무소·이웃 소통 참고용입니다. 국가 공인 1급 소음계 측정이나 법적 공증·감정서를 대체하지 않습니다.",
+        privacy: "개인정보 처리방침",
+        support: "고객지원 및 FAQ",
+        terms: "이용약관"
+      }
+    };
+
+    function detectLang() {
+      const params = new URLSearchParams(window.location.search);
+      const q = params.get("lang");
+      if (q && I18N[q]) return q;
+      const saved = localStorage.getItem("ng_lang");
+      if (saved && I18N[saved]) return saved;
+      const navs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"];
+      for (const raw of navs) {
+        const l = raw.toLowerCase();
+        if (l.startsWith("zh-hant") || l.includes("tw") || l.includes("hk") || l.includes("mo")) return "zh-Hant";
+        if (l.startsWith("zh")) return "zh-Hans";
+        if (l.startsWith("ja")) return "ja";
+        if (l.startsWith("ko")) return "ko";
+        if (l.startsWith("en")) return "en";
+      }
+      return "en";
+    }
+
+    function applyLang(lang) {
+      const t = I18N[lang] || I18N["en"];
+      localStorage.setItem("ng_lang", lang);
+      document.documentElement.lang = t.htmlLang;
+      document.title = t.docTitle;
+      document.getElementById("badge").textContent = t.badge;
+      document.getElementById("title").textContent = t.title;
+      document.getElementById("subtitle").textContent = t.subtitle;
+      document.getElementById("cta").textContent = t.cta;
+      document.getElementById("ctaMeta").textContent = t.ctaMeta;
+      document.getElementById("noticeTitle").textContent = t.noticeTitle;
+      document.getElementById("noticeBody").textContent = t.noticeBody;
+      document.getElementById("linkPrivacy").textContent = t.privacy;
+      document.getElementById("linkSupport").textContent = t.support;
+      document.getElementById("linkTerms").textContent = t.terms;
+      document.getElementById("linkPrivacy").href = "./privacy.html?lang=" + encodeURIComponent(lang);
+      document.getElementById("linkSupport").href = "./support.html?lang=" + encodeURIComponent(lang);
+      document.getElementById("linkTerms").href = "./terms.html?lang=" + encodeURIComponent(lang);
+
+      const cardsEl = document.getElementById("cards");
+      cardsEl.innerHTML = t.cards.map(c =>
+        `<div class="card"><span class="card-tag">${c.tag}</span><h2>${c.title}</h2><p>${c.body}</p></div>`
+      ).join("");
+
+      document.querySelectorAll(".lang-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.lang === lang);
+      });
+    }
+
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.addEventListener("click", () => applyLang(btn.dataset.lang));
+    });
+    applyLang(detectLang());
+  </script>
 </body>
 </html>

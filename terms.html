@@ -1,38 +1,151 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NoiseGuard（噪音哨兵）使用条款 · Terms of Use</title>
+  <title>Terms of Use — NoiseGuard</title>
   <style>
     :root { color-scheme: dark; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; background: #0d0f14; color: #e6e8ec; margin: 0; padding: 32px 20px; line-height: 1.75; }
-    .container { max-width: 780px; margin: 0 auto; background: #161922; border: 1px solid #262b38; border-radius: 16px; padding: 32px; }
-    h1 { color: #ff564e; margin-top: 0; font-size: 26px; }
-    h2 { color: #ffffff; font-size: 18px; margin-top: 24px; }
-    a { color: #ff7870; }
+    * { box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "PingFang TC", "Hiragino Sans", "Apple SD Gothic Neo", sans-serif; background: #0b0d12; color: #eef0f4; margin: 0; padding: 28px 18px 56px; line-height: 1.75; }
+    .wrap { max-width: 820px; margin: 0 auto; background: #141821; border: 1px solid #252b39; border-radius: 20px; padding: 32px 28px; }
+    .topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 20px; }
+    .back { color: #ff7a72; text-decoration: none; font-size: 14px; font-weight: 600; }
+    .back:hover { text-decoration: underline; }
+    .lang-bar { display: flex; flex-wrap: wrap; gap: 6px; }
+    .lang-btn { appearance: none; background: #1d2331; color: #98a2b3; border: 1px solid #283042; border-radius: 999px; padding: 5px 11px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .lang-btn.active { background: #ff564e; color: #fff; border-color: #ff564e; }
+    h1 { font-size: 28px; margin: 0 0 6px; }
+    .meta { color: #8c95a6; font-size: 13px; margin: 0 0 22px; }
+    h2 { font-size: 18px; margin-top: 24px; color: #fff; border-left: 3px solid #ff564e; padding-left: 10px; }
+    p { color: #cfd5e2; font-size: 14.5px; }
+    a { color: #ff7a72; }
+    footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid #252b39; font-size: 12.5px; color: #757e8f; }
   </style>
 </head>
 <body>
-  <div class="container">
-    <h1>噪音哨兵（NoiseGuard）使用条款 · Terms of Use</h1>
-    <p>生效日期：2026 年 12 月 6 日 · 运营方：MatrixLoom (matrixloom.com)</p>
-
-    <h2>1. 应用定位与合规使用</h2>
-    <p>NoiseGuard 仅用于合法、正当的居家环境噪音监测与客观记录。用户承诺仅在自身合法居住空间内使用本应用，严禁用于任何侵犯他人合法隐私或非法用途。</p>
-
-    <h2>2. 分贝数值参考性说明</h2>
-    <p>因消费级智能手机麦克风硬件频响差异，本应用显示的分贝数值仅为相对参考值，不具备法定声学计量检定资质（非 CMA 检测报告）。</p>
-
-    <h2>3. 付费方案说明（无自动续费）</h2>
-    <ul>
-      <li><strong>30 天维权护航卡</strong>：非续期应用内购买，购买后 30 天内解锁全部 Pro 功能，到期不自动扣费。</li>
-      <li><strong>Pro 永久买断版</strong>：一次性非消耗型购买，绑定您的 Apple ID，可在同账号下通过「恢复已购项目」永久恢复。</li>
-    </ul>
-    <p>所有交易均由 Apple App Store 安全处理并受 Apple 媒体服务条款约束。</p>
-
-    <h2>4. 联系方式</h2>
-    <p>邮箱：<a href="mailto:support@matrixloom.com">support@matrixloom.com</a></p>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="back" id="backLink" href="./index.html">← NoiseGuard</a>
+      <div class="lang-bar">
+        <button class="lang-btn" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="zh-Hans">简体中文</button>
+        <button class="lang-btn" data-lang="zh-Hant">繁體中文</button>
+        <button class="lang-btn" data-lang="ja">日本語</button>
+        <button class="lang-btn" data-lang="ko">한국어</button>
+      </div>
+    </div>
+    <h1 id="title"></h1>
+    <p class="meta" id="meta"></p>
+    <div id="content"></div>
+    <footer>© 2026 MatrixLoom · NoiseGuard · <a href="mailto:support@matrixloom.com">support@matrixloom.com</a></footer>
   </div>
+  <script>
+    const I18N = {
+      "en": {
+        htmlLang: "en",
+        docTitle: "Terms of Use — NoiseGuard",
+        back: "← Back to NoiseGuard",
+        title: "Terms of Use",
+        meta: "Last Updated: April 2026 · Developer: MatrixLoom",
+        sections: [
+          { h: "1. Lawful Personal Use", p: "NoiseGuard is intended solely for logging environmental sounds inside your own private residence. You are responsible for complying with local recording, privacy, and housing laws. Do not use NoiseGuard to secretly record private conversations of others or infringe upon anyone's privacy." },
+          { h: "2. Technical Reference Disclaimer", p: "Decibel values, frequency visualizations, NTP reference timestamps, SHA-256 hashes, and exported PDF/ZIP communication reports are provided for personal logging and property communication reference only. Consumer smartphone microphones are not calibrated Class-1 sound level meters and do not replace accredited acoustic testing or legal notarization." },
+          { h: "3. Purchases & Refunds", p: "NoiseGuard offers optional one-time in-app purchases (30-Day Pass and Lifetime Pro) with no auto-renewing subscriptions. All payments and refund requests are governed by Apple App Store policies." },
+          { h: "4. Local Storage Responsibility", p: "Because NoiseGuard operates 100% on-device with no cloud backup, you are responsible for exporting and backing up important recordings before uninstalling the app or resetting your device." },
+          { h: "5. Contact", p: "For questions regarding these terms, contact <a href='mailto:support@matrixloom.com'>support@matrixloom.com</a>." }
+        ]
+      },
+      "zh-Hans": {
+        htmlLang: "zh-CN",
+        docTitle: "使用条款 — 噪音哨兵（NoiseGuard）",
+        back: "← 返回噪音哨兵首页",
+        title: "使用条款",
+        meta: "更新日期：2026 年 4 月 · 开发者：MatrixLoom",
+        sections: [
+          { h: "1. 合法合规使用", p: "《噪音哨兵（NoiseGuard）》仅限用于在您本人合法居住的室内空间记录环境声响与低频震动。请严格遵守当地法律法规与隐私保护规定，不得用于偷录他人私密谈话或侵犯他人合法权益。" },
+          { h: "2. 参考数据与免责声明", p: "本应用基于消费级 iPhone 麦克风生成的相对分贝读数、频段摘要、NTP 参考时间、SHA-256 哈希与 PDF/ZIP 噪音留痕报告，仅作为个人记录及与物业/房东/邻里理性沟通的辅助参考，不替代国家计量检定 1 级声级计、CMA 专业声学检测或司法公证机构意见。" },
+          { h: "3. 购买与退款说明", p: "本应用提供「30 天畅享包」与「永久买断 Pro」两类一次性应用内购买，不包含任何自动续费订阅。所有交易与退款均遵循 Apple App Store 规则。" },
+          { h: "4. 本机数据备份提示", p: "因本应用坚持 100% 纯本地运行且无云端存储，请您在卸载应用、抹掉设备或更换手机前，自行导出并妥善备份重要记录文件。" },
+          { h: "5. 联系我们", p: "如对本条款有疑问，请联系 <a href='mailto:support@matrixloom.com'>support@matrixloom.com</a>。" }
+        ]
+      },
+      "zh-Hant": {
+        htmlLang: "zh-Hant",
+        docTitle: "使用條款 — 噪音哨兵（NoiseGuard）",
+        back: "← 返回噪音哨兵首頁",
+        title: "使用條款",
+        meta: "更新日期：2026 年 4 月 · 開發者：MatrixLoom",
+        sections: [
+          { h: "1. 合法使用原則", p: "《噪音哨兵（NoiseGuard）》僅供於您本人合法居住空間內記錄環境聲響。使用者應遵守所在地隱私與錄音相關法規，不得用於偷錄他人私密談話或侵害他人權益。" },
+          { h: "2. 技術參考免責聲明", p: "本應用依據消費級 iPhone 麥克風所記錄之相對音量、頻段摘要、NTP 參考時間、SHA-256 雜湊值及 PDF/ZIP 報告，僅供個人紀錄與社區管委會溝通參考，不替代校正級噪音計、專業聲學檢測或官方公證。" },
+          { h: "3. 購買與退款", p: "本應用提供「30 天暢享包」與「永久買斷 Pro」一次性 App 內購買，無自動續訂。付款與退款均依 Apple App Store 規定辦理。" },
+          { h: "4. 本機資料備份", p: "由於本應用採 100% 純本機儲存且無雲端備份，請於移除 App 或重置裝置前自行匯出保存重要檔案。" },
+          { h: "5. 聯絡我們", p: "如有疑問，請寄信至 <a href='mailto:support@matrixloom.com'>support@matrixloom.com</a>。" }
+        ]
+      },
+      "ja": {
+        htmlLang: "ja",
+        docTitle: "利用規約 — NoiseGuard",
+        back: "← NoiseGuard トップへ戻る",
+        title: "利用規約",
+        meta: "最終更新：2026年4月 · 開発者：MatrixLoom",
+        sections: [
+          { h: "1. 適法な個人利用", p: "NoiseGuardは、ご自身の居住空間内における生活騒音の記録のみを目的としています。地域の法令およびプライバシー保護に準拠してご利用ください。他者の私的な会話を無断で録音する用途には使用しないでください。" },
+          { h: "2. 参考記録に関する免責事項", p: "本アプリが出力する相対デシベル値、周波数表示、NTP参照時刻、SHA-256ハッシュ、PDF/ZIPレポートは個人記録および管理会社等への相談参考資料です。検定付き騒音計による公式測定や公証・法的鑑定を代替するものではありません。" },
+          { h: "3. 購入と返金", p: "本アプリは自動更新のない買い切り型アイテム（30日パス／永久Pro）のみを提供します。決済および返金はApple App Storeの規約に従います。" },
+          { h: "4. 端末内データのバックアップ", p: "本アプリはクラウド保存を行わない100%ローカル設計のため、アプリ削除や機種変更の前には重要な記録をご自身でエクスポート・保管してください。" },
+          { h: "5. お問い合わせ", p: "本規約に関するお問い合わせは <a href='mailto:support@matrixloom.com'>support@matrixloom.com</a> までご連絡ください。" }
+        ]
+      },
+      "ko": {
+        htmlLang: "ko",
+        docTitle: "이용약관 — NoiseGuard",
+        back: "← NoiseGuard 홈으로",
+        title: "이용약관",
+        meta: "최종 업데이트: 2026년 4월 · 개발사: MatrixLoom",
+        sections: [
+          { h: "1. 적법한 개인 사용", p: "NoiseGuard는 사용자 본인의 주거 공간 내부에서 발생하는 생활 소음을 기록하기 위한 용도로만 제공됩니다. 관련 법령과 개인정보 보호 규정을 준수해야 하며, 타인의 사적 대화를 불법 녹음하거나 권리를 침해하는 용도로 사용할 수 없습니다." },
+          { h: "2. 참고 자료 면책 조항", p: "본 앱이 생성하는 상대 데시벨 수치, 주파수 차트, NTP 기준 시각, SHA-256 해시 및 PDF/ZIP 소통 리포트는 개인 기록 및 관리사무소·이웃 소통 참고용입니다. 공인 1급 소음계 측정, 전문 음향 감정 또는 법적 공증을 대체하지 않습니다." },
+          { h: "3. 결제 및 환불", p: "본 앱은 자동갱신이 없는 일회성 인앱 결제(30일 패스 / 평생 소장 Pro)만 제공합니다. 결제 및 환불은 Apple App Store 정책을 따릅니다." },
+          { h: "4. 로컬 데이터 백업 책임", p: "100% 기기 내 저장 방식으로 외부 클라우드 백업을 제공하지 않으므로, 앱 삭제 또는 기기 초기화 전에 중요한 기록을 직접 내보내기하여 보관하시기 바랍니다." },
+          { h: "5. 문의", p: "이용약관 관련 문의는 <a href='mailto:support@matrixloom.com'>support@matrixloom.com</a> 으로 연락해 주세요." }
+        ]
+      }
+    };
+
+    function detectLang() {
+      const q = new URLSearchParams(window.location.search).get("lang");
+      if (q && I18N[q]) return q;
+      const saved = localStorage.getItem("ng_lang");
+      if (saved && I18N[saved]) return saved;
+      const navs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"];
+      for (const raw of navs) {
+        const l = raw.toLowerCase();
+        if (l.startsWith("zh-hant") || l.includes("tw") || l.includes("hk") || l.includes("mo")) return "zh-Hant";
+        if (l.startsWith("zh")) return "zh-Hans";
+        if (l.startsWith("ja")) return "ja";
+        if (l.startsWith("ko")) return "ko";
+        if (l.startsWith("en")) return "en";
+      }
+      return "en";
+    }
+
+    function applyLang(lang) {
+      const t = I18N[lang] || I18N["en"];
+      localStorage.setItem("ng_lang", lang);
+      document.documentElement.lang = t.htmlLang;
+      document.title = t.docTitle;
+      document.getElementById("backLink").textContent = t.back;
+      document.getElementById("backLink").href = "./index.html?lang=" + encodeURIComponent(lang);
+      document.getElementById("title").textContent = t.title;
+      document.getElementById("meta").textContent = t.meta;
+      document.getElementById("content").innerHTML = t.sections.map(s => `<h2>${s.h}</h2><p>${s.p}</p>`).join("");
+      document.querySelectorAll(".lang-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.lang === lang));
+    }
+
+    document.querySelectorAll(".lang-btn").forEach(btn => btn.addEventListener("click", () => applyLang(btn.dataset.lang)));
+    applyLang(detectLang());
+  </script>
 </body>
 </html>

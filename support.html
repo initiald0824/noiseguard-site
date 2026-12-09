@@ -1,50 +1,178 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NoiseGuard（噪音哨兵）技术支持 · Support</title>
+  <title>Support & FAQ — NoiseGuard</title>
   <style>
     :root { color-scheme: dark; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; background: #0d0f14; color: #e6e8ec; margin: 0; padding: 32px 20px; line-height: 1.75; }
-    .container { max-width: 780px; margin: 0 auto; background: #161922; border: 1px solid #262b38; border-radius: 16px; padding: 32px; }
-    h1 { color: #ff564e; margin-top: 0; font-size: 26px; }
-    h2 { color: #ffffff; font-size: 18px; margin-top: 26px; }
-    .card { background: #1e222e; border: 1px solid #30374a; border-radius: 10px; padding: 16px; margin: 14px 0; }
-    a { color: #ff7870; }
+    * { box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "PingFang TC", "Hiragino Sans", "Apple SD Gothic Neo", sans-serif; background: #0b0d12; color: #eef0f4; margin: 0; padding: 28px 18px 56px; line-height: 1.75; }
+    .wrap { max-width: 820px; margin: 0 auto; background: #141821; border: 1px solid #252b39; border-radius: 20px; padding: 32px 28px; }
+    .topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 20px; }
+    .back { color: #ff7a72; text-decoration: none; font-size: 14px; font-weight: 600; }
+    .back:hover { text-decoration: underline; }
+    .lang-bar { display: flex; flex-wrap: wrap; gap: 6px; }
+    .lang-btn { appearance: none; background: #1d2331; color: #98a2b3; border: 1px solid #283042; border-radius: 999px; padding: 5px 11px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .lang-btn.active { background: #ff564e; color: #fff; border-color: #ff564e; }
+    h1 { font-size: 28px; margin: 0 0 8px; }
+    p.lead { color: #9aa3b2; margin: 0 0 22px; font-size: 15px; }
+    .card { background: #1b202d; border: 1px solid #2b3244; border-radius: 14px; padding: 18px 20px; margin: 16px 0; }
+    .card h2 { font-size: 16.5px; margin: 0 0 8px; color: #fff; }
+    .card p { margin: 0; color: #cfd5e2; font-size: 14px; }
+    .contact { background: rgba(255, 86, 78, 0.1); border: 1px solid rgba(255, 86, 78, 0.28); border-radius: 14px; padding: 18px 20px; margin-top: 24px; }
+    .contact h2 { margin: 0 0 6px; font-size: 17px; color: #fff; }
+    .contact p { margin: 0; color: #e2e8f0; font-size: 14px; }
+    a { color: #ff7a72; }
+    footer { margin-top: 28px; padding-top: 16px; border-top: 1px solid #252b39; font-size: 12.5px; color: #757e8f; }
   </style>
 </head>
 <body>
-  <div class="container">
-    <h1>噪音哨兵（NoiseGuard）技术支持 · Support</h1>
-
-    <div class="card">
-      <strong>推荐夜间摆放姿势（Best Overnight Setup）：</strong><br />
-      1. 睡前为手机接上电源充电器；<br />
-      2. 在安静状态下点击一次「5秒校准底噪」；<br />
-      3. 点击「开启夜间哨兵值守」进入纯黑 OLED 极暗屏保，将手机麦克风朝上靠近承重墙或床头柜放置。
+  <div class="wrap">
+    <div class="topbar">
+      <a class="back" id="backLink" href="./index.html">← NoiseGuard</a>
+      <div class="lang-bar">
+        <button class="lang-btn" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="zh-Hans">简体中文</button>
+        <button class="lang-btn" data-lang="zh-Hant">繁體中文</button>
+        <button class="lang-btn" data-lang="ja">日本語</button>
+        <button class="lang-btn" data-lang="ko">한국어</button>
+      </div>
     </div>
-
-    <h2>常见问题（FAQ）</h2>
-    <div class="card">
-      <strong>Q：为什么空调/风扇一直响，不会反复误触发？</strong><br />
-      A：NoiseGuard 采用 60 秒滑动中位数动态基线算法，平稳的环境声会自动融入基线；仅当发生相对基线突增或 60–300Hz 低频撞击突刺且持续超 0.3 秒时才会回溯捕获。
+    <h1 id="title"></h1>
+    <p class="lead" id="lead"></p>
+    <div id="faqs"></div>
+    <div class="contact">
+      <h2 id="contactTitle"></h2>
+      <p id="contactBody"></p>
     </div>
-    <div class="card">
-      <strong>Q：切换「低频增强轨」会破坏原始证据文件的真实性吗？</strong><br />
-      A：不会。低频增强仅在播放输出端通过 <code>AVAudioUnitEQ</code> 实时处理，原始 <code>.wav</code> / <code>.mp4</code> 文件严格只读且附带 SHA-256 防篡改指纹校验。
-    </div>
-    <div class="card">
-      <strong>Q：30 天维权护航卡会自动续费吗？</strong><br />
-      A：绝不自动续费。30 天护航卡采用非续期购买，到期自动恢复免费版；如需长期使用可选择一次买断的永久 Pro 版。
-    </div>
-
-    <h2>合规声明（Legal Notice）</h2>
-    <p>本应用提供的分贝数值受手机麦克风硬件限制，仅供日常参考与辅助记录，不替代具备 CMA 资质的法定环境检测报告；请依法依规通过友好沟通、物业协调、12345 市民热线或报警渠道理性维权。</p>
-
-    <h2>联系我们（Contact）</h2>
-    <p>技术支持邮箱：<a href="mailto:support@matrixloom.com">support@matrixloom.com</a><br />
-       隐私政策：<a href="./privacy.html">privacy.html</a> · 服务条款：<a href="./terms.html">terms.html</a></p>
+    <footer>© 2026 MatrixLoom · NoiseGuard · <a href="./privacy.html" id="privacyLink">Privacy Policy</a></footer>
   </div>
+  <script>
+    const I18N = {
+      "en": {
+        htmlLang: "en",
+        docTitle: "Support & FAQ — NoiseGuard",
+        back: "← Back to NoiseGuard",
+        title: "Support & FAQ",
+        lead: "Answers to common questions about overnight monitoring, dual-track playback, reports, and purchases.",
+        privacy: "Privacy Policy",
+        faqs: [
+          { q: "1. Why can't standard iPhone voice memos hear upstairs footsteps clearly?", a: "iOS applies aggressive voice noise-cancellation by default, treating 60–300Hz floor thuds as background rumble and suppressing them. NoiseGuard uses Apple's raw Measurement audio mode to preserve low-frequency impacts, and adds optional Audition Boost during playback without altering the original file." },
+          { q: "2. Does Audition Boost modify the original recording?", a: "Never. NoiseGuard maintains a strict dual-track architecture: the raw WAV/MOV file saved at capture time is completely untouched and hashed with SHA-256. Audition Boost is a real-time playback filter only, so you can hear subtle thuds clearly while always exporting the original file." },
+          { q: "3. Why did overnight Video Guard automatically switch to Audio-Only?", a: "To protect your iPhone overnight, NoiseGuard monitors thermal state, battery level, and free storage. If your phone gets warm or battery drops while unplugged, it gracefully flushes any active clip and switches to low-power Audio-Only Guard so you never lose monitoring or overheat your device." },
+          { q: "4. Are decibel readings and PDF reports certified legal evidence?", a: "No. iPhone microphones are consumer hardware. Decibel readings, NTP reference timestamps, SHA-256 hashes, and PDF/ZIP reports are designed for personal logging and constructive communication with landlords, HOAs, or property management — not as a substitute for Class-1 acoustic lab testing or judicial notarization." },
+          { q: "5. How do I restore my Pro purchase on a new iPhone?", a: "Open NoiseGuard → Settings → Upgrade / Pro → tap \"Restore Purchases\" while signed into the same Apple ID. Neither the 30-Day Pass nor Lifetime Pro auto-renews." }
+        ],
+        contactTitle: "Need Help?",
+        contactBody: "Email <a href='mailto:support@matrixloom.com'>support@matrixloom.com</a> with your iPhone model, iOS version, and a brief description. We typically respond within 24–48 hours."
+      },
+      "zh-Hans": {
+        htmlLang: "zh-CN",
+        docTitle: "技术支持与常见问题 — 噪音哨兵（NoiseGuard）",
+        back: "← 返回噪音哨兵首页",
+        title: "技术支持与常见问题",
+        lead: "关于整夜监测、双轨回放、沟通记录导出与购买恢复的常见说明。",
+        privacy: "隐私政策",
+        faqs: [
+          { q: "1. 为什么系统自带语音备忘录经常录不清楼上咚咚声？", a: "iOS 默认语音模式会启用强降噪，将 60–300Hz 的楼板低频震动当成环境底噪过滤掉。噪音哨兵采用 Apple 原始 Measurement 模式跳过人声降噪，完整留存原始低频声波。" },
+          { q: "2. 开启「低频增强回放」会不会改动原始录音文件？", a: "绝对不会。应用采用严格的双轨机制：捕获落盘的原始 WAV/MOV 文件全程只读且计算 SHA-256 哈希；「低频增强」仅在播放时实时作用于扬声器/耳机试听，默认导出的始终是未修饰原始原件。" },
+          { q: "3. 为什么整夜视频监测有时会自动切换为纯音频模式？", a: "为了保护您的 iPhone 整夜安全运行，哨兵内置了过热与低电量护航机制。当检测到机身发烫、未插电且电量偏低或存储紧张时，系统会先安全保存当前片段，再平滑降级为极低功耗的纯音频监测，不断录也不伤机。" },
+          { q: "4. 导出的分贝数值和 PDF 报告可以直接替代司法鉴定或 CMA 检测吗？", a: "不能。消费级手机麦克风并非经计量检定的 1 级声级计。本应用的分贝数据、NTP 参考时间、SHA-256 校验与 PDF/ZIP 报告仅用于个人留痕以及与物业、房东或邻居的理性沟通参考，不构成官方检测报告或司法公证。" },
+          { q: "5. 换机或重装后如何恢复 Pro 权益？", a: "请登录原购买使用的 Apple ID，在应用内进入「设置」→「升级 Pro / 恢复购买」，点击「恢复购买」即可。30 天畅享包与永久买断版均为一次性购买，无任何自动续费。" }
+        ],
+        contactTitle: "联系技术支持",
+        contactBody: "请发送邮件至 <a href='mailto:support@matrixloom.com'>support@matrixloom.com</a>，附上您的 iPhone 机型、iOS 版本与问题简述，我们通常会在 24–48 小时内回复。"
+      },
+      "zh-Hant": {
+        htmlLang: "zh-Hant",
+        docTitle: "技術支援與常見問題 — 噪音哨兵（NoiseGuard）",
+        back: "← 返回噪音哨兵首頁",
+        title: "技術支援與常見問題",
+        lead: "關於整夜監測、雙軌回放、報告匯出與恢復購買的常見解答。",
+        privacy: "隱私權政策",
+        faqs: [
+          { q: "1. 為什麼 iPhone 內建語音備忘錄常錄不清樓上腳步聲？", a: "iOS 預設語音收音會啟用人聲降噪，容易將 60–300Hz 的樓板重擊與共振濾除。噪音哨兵採用原始 Measurement 模式繞過人聲壓縮，完整保留低頻衝擊聲。" },
+          { q: "2. 開啟「低頻增強試聽」會修改原始錄音檔嗎？", a: "絕不會。本應用採用嚴格雙軌設計：落盤之原始 WAV/MOV 檔案全程唯讀並計算 SHA-256 雜湊值；低頻增強僅於播放時即時試聽，匯出預設一律附帶未修改原始檔案。" },
+          { q: "3. 為什麼整夜錄影模式有時會自動切換為純音訊？", a: "為保護裝置整夜運作，應用會監測機身溫度、電量與剩餘空間。當機身偏熱或未充電且電量偏低時，會先安全儲存目前片段並平滑降級為低功耗純音訊監測，確保不漏錄也避免過熱。" },
+          { q: "4. 匯出的分貝讀數與 PDF 報告能否替代官方聲學檢測？", a: "不能。手機麥克風屬消費級硬體，分貝數據、NTP 參考時間、SHA-256 雜湊與 PDF/ZIP 報告僅供個人留痕及與管委會／鄰居溝通參考，不替代校正級噪音計或官方公證。" },
+          { q: "5. 更換新機後如何恢復已購項目？", a: "請使用原購買之 Apple ID 登入 App Store，於 App 內「設定」→ 點選「恢復購買」即可。所有方案皆為一次性購買，絕不自動續訂。" }
+        ],
+        contactTitle: "聯絡技術支援",
+        contactBody: "請來信至 <a href='mailto:support@matrixloom.com'>support@matrixloom.com</a> 並註明您的 iPhone 型號、iOS 版本與問題說明，我們通常於 24–48 小時內回覆。"
+      },
+      "ja": {
+        htmlLang: "ja",
+        docTitle: "サポート・FAQ — NoiseGuard",
+        back: "← NoiseGuard トップへ戻る",
+        title: "サポート・よくある質問",
+        lead: "夜間監視、2トラック再生、レポート出力、購入復元に関するよくある質問です。",
+        privacy: "プライバシーポリシー",
+        faqs: [
+          { q: "1. 標準のボイスメモでは上の階の足音が録れにくいのはなぜですか？", a: "iOSの標準録音は話し声向けの強力なノイズ除去がかかるため、60〜300Hzの床衝撃音や振動音が雑音として削られてしまいます。NoiseGuardはiOSのMeasurementモードで生録音し、低音成分をそのまま残します。" },
+          { q: "2. 低音ブースト再生を使うと元の録音ファイルが変わりますか？", a: "いいえ。記録時に保存されたWAV/MOV原本は一切改変されず、SHA-256ハッシュで完全性を保持します。低音ブーストは再生時だけのリアルタイム試聴フィルターです。" },
+          { q: "3. 動画ガードが自動的に音声のみモードへ切り替わることがあるのはなぜですか？", a: "夜間の安全な連続稼働のため、端末温度・バッテリー残量・空き容量を監視しています。発熱や電池低下を検知すると、録画中のデータを安全に保存した上で低負荷な音声のみモードへ自動移行します。" },
+          { q: "4. デシベル値やPDFレポートは公的な騒音測定や鑑定書の代わりになりますか？", a: "いいえ。iPhone内蔵マイクの相対値に基づく個人記録・管理会社への相談資料であり、検定付き騒音計による公式測定や法的公証の代替にはなりません。" },
+          { q: "5. 機種変更後にPro購入を復元するには？", a: "購入時と同じApple IDでサインインした状態で、アプリ内の「設定」→「購入を復元」をタップしてください。30日パス・買い切りProともに自動更新はありません。" }
+        ],
+        contactTitle: "お問い合わせ",
+        contactBody: "ご不明点は <a href='mailto:support@matrixloom.com'>support@matrixloom.com</a> まで、ご利用のiPhone機種・iOSバージョンを添えてご連絡ください（通常24〜48時間以内に返信します）。"
+      },
+      "ko": {
+        htmlLang: "ko",
+        docTitle: "고객지원 및 FAQ — NoiseGuard",
+        back: "← NoiseGuard 홈으로",
+        title: "고객지원 및 자주 묻는 질문",
+        lead: "밤샘 감시, 듀얼 트랙 재생, 리포트 내보내기 및 구매 복원 관련 자주 묻는 질문입니다.",
+        privacy: "개인정보 처리방침",
+        faqs: [
+          { q: "1. 기본 아이폰 음성 메모에서는 윗집 발망치 소리가 잘 안 들리는 이유가 뭔가요?", a: "iOS 기본 녹음은 사람 목소리에 맞춘 노이즈 캔슬링이 적용되어 60~300Hz 바닥 충격음을 잡음으로 깎아냅니다. NoiseGuard는 iOS Measurement 모드로 원음 그대로 수음해 저주파 울림을 보존합니다." },
+          { q: "2. 저주파 청취 강화 재생을 켜면 원본 파일이 변조되나요?", a: "아니요. 저장 시 생성된 원본 WAV/MOV 파일은 전혀 수정되지 않으며 SHA-256 해시가 그대로 유지됩니다. 저주파 강화는 재생 시 귀로 확인하기 쉽게 돕는 실시간 청취 필터일 뿐입니다." },
+          { q: "3. 밤샘 영상 감시 중 자동으로 오디오 전용 모드로 전환되는 이유는 무엇인가요?", a: "장시간 밤샘 구동 시 기기를 보호하기 위해 온도·배터리·저장공간을 실시간 점검합니다. 발열이 높아지거나 미충전 저전력 상태가 되면 현재 클립을 안전하게 저장한 뒤 저전력 오디오 모드로 부드럽게 전환합니다." },
+          { q: "4. 데시벨 수치와 PDF 리포트는 공인 소음 측정서나 법적 공증을 대체하나요?", a: "아니요. 소비자용 iPhone 마이크 기반의 상대 수치이며, 개인 기록 및 관리사무소·이웃과의 차분한 소통 참고 자료로 설계되었습니다. 공인 1급 소음계 측정이나 법적 감정서를 대체하지 않습니다." },
+          { q: "5. 기기 변경 후 Pro 구매 내역은 어떻게 복원하나요?", a: "구매한 Apple ID로 로그인한 상태에서 앱 내 '설정' → '구매 복원'을 눌러 주세요. 30일 패스와 평생 소장 Pro 모두 일회성 결제이며 자동갱신되지 않습니다." }
+        ],
+        contactTitle: "문의하기",
+        contactBody: "<a href='mailto:support@matrixloom.com'>support@matrixloom.com</a> 으로 사용 중인 iPhone 모델, iOS 버전과 함께 문의해 주세요. 보통 24~48시간 내에 답변드립니다."
+      }
+    };
+
+    function detectLang() {
+      const q = new URLSearchParams(window.location.search).get("lang");
+      if (q && I18N[q]) return q;
+      const saved = localStorage.getItem("ng_lang");
+      if (saved && I18N[saved]) return saved;
+      const navs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"];
+      for (const raw of navs) {
+        const l = raw.toLowerCase();
+        if (l.startsWith("zh-hant") || l.includes("tw") || l.includes("hk") || l.includes("mo")) return "zh-Hant";
+        if (l.startsWith("zh")) return "zh-Hans";
+        if (l.startsWith("ja")) return "ja";
+        if (l.startsWith("ko")) return "ko";
+        if (l.startsWith("en")) return "en";
+      }
+      return "en";
+    }
+
+    function applyLang(lang) {
+      const t = I18N[lang] || I18N["en"];
+      localStorage.setItem("ng_lang", lang);
+      document.documentElement.lang = t.htmlLang;
+      document.title = t.docTitle;
+      document.getElementById("backLink").textContent = t.back;
+      document.getElementById("backLink").href = "./index.html?lang=" + encodeURIComponent(lang);
+      document.getElementById("privacyLink").textContent = t.privacy;
+      document.getElementById("privacyLink").href = "./privacy.html?lang=" + encodeURIComponent(lang);
+      document.getElementById("title").textContent = t.title;
+      document.getElementById("lead").textContent = t.lead;
+      document.getElementById("faqs").innerHTML = t.faqs.map(f => `<div class="card"><h2>${f.q}</h2><p>${f.a}</p></div>`).join("");
+      document.getElementById("contactTitle").textContent = t.contactTitle;
+      document.getElementById("contactBody").innerHTML = t.contactBody;
+      document.querySelectorAll(".lang-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.lang === lang));
+    }
+
+    document.querySelectorAll(".lang-btn").forEach(btn => btn.addEventListener("click", () => applyLang(btn.dataset.lang)));
+    applyLang(detectLang());
+  </script>
 </body>
 </html>
