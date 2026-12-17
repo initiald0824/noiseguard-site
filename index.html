@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NoiseGuard — Bedroom Dashcam for Upstairs Noise</title>
-  <meta name="description" content="15-second pre-roll noise logger for iPhone. Captures 60–300Hz footsteps & thuds on-device with dual-track playback, overnight protection, and PDF/ZIP communication logs." />
+  <title>NoiseGuard — Low-Frequency Sound Clip Logger</title>
+  <meta name="description" content="15-second pre-roll noise clip logger for iPhone. Captures 60–300Hz footsteps &amp; thuds on-device with foreground dark guard, dual-track playback, coverage-gap logs, and PDF/ZIP reports." />
   <style>
     :root {
       color-scheme: dark;
@@ -28,7 +28,7 @@
       line-height: 1.72;
     }
     .wrap {
-      max-width: 860px;
+      max-width: 880px;
       margin: 0 auto;
       background: var(--surface);
       border: 1px solid var(--border);
@@ -68,7 +68,7 @@
       color: var(--muted);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 5px 11px;
+      padding: 5px 10px;
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
@@ -86,7 +86,7 @@
       color: var(--muted);
       font-size: 16px;
       margin: 0 0 24px;
-      max-width: 720px;
+      max-width: 740px;
     }
     .cta-row {
       display: flex;
@@ -204,35 +204,45 @@
 <body>
   <div class="wrap">
     <div class="topbar">
-      <span class="badge" id="badge">iOS 17+ · 100% On-Device · No Subscriptions</span>
+      <span class="badge" id="badge">iOS 17+ · 100% On-Device · No Auto-Renewals</span>
       <div class="lang-bar" role="group" aria-label="Language selector">
-        <button class="lang-btn" data-lang="en">EN</button>
-        <button class="lang-btn" data-lang="zh-Hans">简体中文</button>
-        <button class="lang-btn" data-lang="zh-Hant">繁體中文</button>
+        <button class="lang-btn active" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="de">DE</button>
+        <button class="lang-btn" data-lang="fr">FR</button>
+        <button class="lang-btn" data-lang="es">ES</button>
         <button class="lang-btn" data-lang="ja">日本語</button>
         <button class="lang-btn" data-lang="ko">한국어</button>
+        <button class="lang-btn" data-lang="zh-Hant">繁體中文</button>
+        <button class="lang-btn" data-lang="zh-Hans">简体中文</button>
       </div>
     </div>
 
-    <h1 id="title">NoiseGuard — Bedroom Dashcam</h1>
-    <p class="subtitle" id="subtitle"></p>
+    <h1 id="title">NoiseGuard — Sound Clip Logger</h1>
+    <p class="subtitle" id="subtitle">Foreground screen-on sound logger for sudden nighttime footsteps, thuds, or furniture drags — stitches the 15 seconds before a trigger, preserves 60–300Hz low-frequency audio, logs coverage gaps transparently, and exports PDF/ZIP communication logs locally.</p>
 
     <div class="cta-row">
       <a class="cta-primary" id="cta" href="https://apps.apple.com/app/id6843879443" target="_blank" rel="noopener">Download on the App Store</a>
-      <span class="cta-meta" id="ctaMeta"></span>
+      <span class="cta-meta" id="ctaMeta">Free up to 3 saved clips/night · Optional 30-Day Pass or Lifetime Pro · Zero subscriptions</span>
     </div>
 
-    <div class="grid" id="cards"></div>
+    <div class="grid" id="cards">
+      <div class="card"><span class="card-tag">Pre-Roll</span><h2>15-Second Loopback Capture</h2><p>Continuously buffers in memory while guarding in the foreground and stitches the 15 seconds before a sudden thud into each saved clip.</p></div>
+      <div class="card"><span class="card-tag">60–300Hz</span><h2>Raw Low-Frequency Audio</h2><p>Uses iOS Measurement mode to avoid voice-focused noise suppression that attenuates ceiling thuds, heel strikes, and low-frequency vibrations.</p></div>
+      <div class="card"><span class="card-tag">Dual-Track</span><h2>Raw Original + Audition Boost</h2><p>Review quiet thuds clearly with real-time low-frequency enhancement while keeping the unedited raw WAV/MOV file strictly untouched.</p></div>
+      <div class="card"><span class="card-tag">Overnight</span><h2>Foreground Guard &amp; Safety Limits</h2><p>OLED dark guard keeps the screen awake in the foreground, downgrades video to audio-only under heat or low battery, pauses on low storage, and records coverage gaps on interruptions.</p></div>
+      <div class="card"><span class="card-tag">Reports</span><h2>PDF &amp; ZIP Communication Logs</h2><p>Export chronological event tables with SHA-256 file hashes and optional NTP reference timestamps for calm discussions with landlords or property managers.</p></div>
+      <div class="card"><span class="card-tag">Privacy</span><h2>100% On-Device, Zero Cloud</h2><p>No accounts, no cloud uploads, no ads, and no tracking SDKs. All recordings and logs remain exclusively inside your iPhone.</p></div>
+    </div>
 
     <div class="notice">
-      <strong id="noticeTitle"></strong>
-      <p id="noticeBody"></p>
+      <strong id="noticeTitle">Honest Technical Notice</strong>
+      <p id="noticeBody">NoiseGuard requires foreground screen-on monitoring (iOS pauses capture if locked or backgrounded) and logs any interruptions as coverage gaps. Free tier saves up to 3 clips per local noon-to-noon night cycle. Relative decibel readings and reports are captured via your iPhone's built-in microphone for personal logging and property communication reference only — not a substitute for a calibrated Class-1 sound level meter or official notarization.</p>
     </div>
 
     <div class="links">
-      <a id="linkPrivacy" href="./privacy.html"></a>
-      <a id="linkSupport" href="./support.html"></a>
-      <a id="linkTerms" href="./terms.html"></a>
+      <a id="linkSupport" href="./support.html?lang=en">Support &amp; FAQ</a>
+      <a id="linkPrivacy" href="./privacy.html?lang=en">Privacy Policy</a>
+      <a id="linkTerms" href="./terms.html?lang=en">Terms of Use</a>
     </div>
 
     <footer>
@@ -245,137 +255,213 @@
     const I18N = {
       "en": {
         htmlLang: "en",
-        docTitle: "NoiseGuard — Bedroom Dashcam for Upstairs Noise",
+        docTitle: "NoiseGuard — Low-Frequency Sound Clip Logger",
         badge: "iOS 17+ · 100% On-Device · No Auto-Renewals",
-        title: "NoiseGuard — Bedroom Dashcam",
-        subtitle: "Automatically captures the 15 seconds BEFORE sudden upstairs footsteps, thuds, or furniture drags happen — raw low-frequency audio, dual-track playback, overnight protection, and clean PDF/ZIP communication logs.",
+        title: "NoiseGuard — Sound Clip Logger",
+        subtitle: "Foreground screen-on sound logger for sudden nighttime footsteps, thuds, or furniture drags — stitches the 15 seconds before a trigger, preserves 60–300Hz low-frequency audio, logs coverage gaps transparently, and exports PDF/ZIP communication logs locally.",
         cta: "Download on the App Store",
-        ctaMeta: "Free core recording · Optional one-time pass or Lifetime Pro · Zero subscriptions",
+        ctaMeta: "Free up to 3 saved clips/night · Optional 30-Day Pass or Lifetime Pro · Zero subscriptions",
         cards: [
-          { tag: "Pre-Roll", title: "15-Second Loopback Capture", body: "Continuously buffers in memory and retroactively stitches the 15 seconds before a sudden thud so you never miss fleeting nighttime disturbances." },
-          { tag: "60–300Hz", title: "Raw Low-Frequency Audio", body: "Uses iOS Measurement mode to bypass voice noise-cancellation that strips out ceiling thuds, heel strikes, and bass vibrations." },
+          { tag: "Pre-Roll", title: "15-Second Loopback Capture", body: "Continuously buffers in memory while guarding in the foreground and stitches the 15 seconds before a sudden thud into each saved clip." },
+          { tag: "60–300Hz", title: "Raw Low-Frequency Audio", body: "Uses iOS Measurement mode to avoid voice-focused noise suppression that attenuates ceiling thuds, heel strikes, and low-frequency vibrations." },
           { tag: "Dual-Track", title: "Raw Original + Audition Boost", body: "Review quiet thuds clearly with real-time low-frequency enhancement while keeping the unedited raw WAV/MOV file strictly untouched." },
-          { tag: "Overnight", title: "Thermal & Battery Protection", body: "OLED anti-burn-in dark guard, automatic video-to-audio downgrade under heat or low battery, and safe flush on phone calls or alarms." },
-          { tag: "Reports", title: "PDF & ZIP Communication Logs", body: "Export chronological event tables with SHA-256 file hashes and NTP reference timestamps for clear, calm discussions with landlords or property managers." },
+          { tag: "Overnight", title: "Foreground Guard & Safety Limits", body: "OLED dark guard keeps the screen awake in the foreground, downgrades video to audio-only under heat or low battery, pauses on low storage, and records coverage gaps on interruptions." },
+          { tag: "Reports", title: "PDF & ZIP Communication Logs", body: "Export chronological event tables with SHA-256 file hashes and optional NTP reference timestamps for calm discussions with landlords or property managers." },
           { tag: "Privacy", title: "100% On-Device, Zero Cloud", body: "No accounts, no cloud uploads, no ads, and no tracking SDKs. All recordings and logs remain exclusively inside your iPhone." }
         ],
         noticeTitle: "Honest Technical Notice",
-        noticeBody: "Relative decibel readings and low-frequency charts are captured via your iPhone's built-in microphone for personal logging and property communication reference only. They are not a substitute for a calibrated Class-1 sound level meter, accredited acoustic testing, or official notarization.",
+        noticeBody: "NoiseGuard requires foreground screen-on monitoring (iOS pauses capture if locked or backgrounded) and logs any interruptions as coverage gaps. Free tier saves up to 3 clips per local noon-to-noon night cycle. Relative decibel readings and reports are captured via your iPhone's built-in microphone for personal logging and property communication reference only — not a substitute for a calibrated Class-1 sound level meter or official notarization.",
         privacy: "Privacy Policy",
         support: "Support & FAQ",
         terms: "Terms of Use"
       },
-      "zh-Hans": {
-        htmlLang: "zh-CN",
-        docTitle: "噪音哨兵（NoiseGuard）— 卧室版行车记录仪",
-        badge: "iOS 17+ · 100% 纯本地 · 拒绝自动续费",
-        title: "噪音哨兵 · NoiseGuard",
-        subtitle: "像行车记录仪一样默默守护卧室：声响一出现，自动把前 15 秒原声或带参考时间水印的视频一并锁存。原始低频拾音、双轨回放、整夜温控护航与 PDF/ZIP 沟通记录报告，全程纯本地零上传。",
-        cta: "前往 App Store 下载",
-        ctaMeta: "核心监控免费使用 · 可选 30 天畅享包或永久买断 · 无任何自动续费",
+      "de": {
+        htmlLang: "de",
+        docTitle: "NoiseGuard — Tieffrequenz-Geräuschprotokoll für das iPhone",
+        badge: "iOS 17+ · 100 % lokal · Keine Abos",
+        title: "NoiseGuard — Geräusch-Logger",
+        subtitle: "Vordergrund-Geräuschprotokoll mit aktivem Display für plötzliche Schritte, Schläge oder Möbelrücken: speichert die 15 Sekunden vor einem Ereignis, bewahrt 60–300 Hz Tieftonanteile, protokolliert Erfassungslücken transparent und exportiert PDF/ZIP-Berichte lokal.",
+        cta: "Im App Store laden",
+        ctaMeta: "Kostenlos bis 3 Clips/Nacht · Optional 30-Tage-Pass oder Lebenslang Pro · Kein Abo",
         cards: [
-          { tag: "15 秒回溯", title: "突发异响前 15 秒自动拼接", body: "动态吸收空调与风扇底噪，撞击声或拖拽声瞬间触发时自动拼回前 15 秒，不再因为来不及按录制而错过。" },
-          { tag: "60–300Hz", title: "原始低频拾音模式", body: "启用 iOS Measurement 原始录音模式，绕开系统人声降噪对脚步咚咚声与楼板共振的削弱。" },
-          { tag: "双轨区分", title: "原始原件 + 试听增强分离", body: "回放时可开启低频增强听清细节，但始终与未修饰的原始 WAV/MOV 文件严格分离，导出默认附带原始原件。" },
-          { tag: "整夜守护", title: "过热降级与防烧屏护航", body: "极黑防烧屏界面、机身升温或低电量时自动平滑降级为纯音频、来电与闹钟中断后安全落盘并自动恢复。" },
-          { tag: "沟通记录", title: "PDF / ZIP 噪音留痕报告", body: "一键整理时间线表格、频段摘要、SHA-256 完整性校验与 NTP 参考时间，便于与物业或邻居理性沟通。" },
-          { tag: "隐私优先", title: "100% 本机存储，零云端上传", body: "无需注册账号，无云端服务器、无广告、无第三方追踪 SDK，所有音视频记录仅存于你的 iPhone。" }
+          { tag: "Vorlauf", title: "15-Sekunden-Ringspeicher", body: "Puffert im aktiven Vordergrund kontinuierlich im Arbeitsspeicher und fügt bei Auslösung die 15 Sekunden vor dem Geräusch an den gespeicherten Clip an." },
+          { tag: "60–300Hz", title: "Unverfälschter Tiefton", body: "Nutzt den iOS-Measurement-Modus, um sprachoptimierte Geräuschunterdrückung zu umgehen und Trittschall sowie tiefe Stöße zu erhalten." },
+          { tag: "Zweispur", title: "Original + Hörverstärkung", body: "Leise Stöße lassen sich beim Abspielen in Echtzeit anheben, während die originale WAV/MOV-Datei vollständig unverändert bleibt." },
+          { tag: "Nachtschutz", title: "Vordergrund-Wächter & Schutzgrenzen", body: "OLED-Dunkelmodus hält das Display im Vordergrund aktiv, wechselt bei Wärme/niedrigem Akku auf Audio-only, pausiert bei vollem Speicher und vermerkt Unterbrechungen als Erfassungslücken." },
+          { tag: "Berichte", title: "PDF- & ZIP-Gesprächsprotokolle", body: "Exportiert chronologische Tabellen mit SHA-256-Prüfsummen und optionalen NTP-Referenzzeiten für sachliche Gespräche mit der Hausverwaltung." },
+          { tag: "Datenschutz", title: "100 % lokal, keine Cloud", body: "Kein Konto, kein Cloud-Upload, keine Werbung, keine Tracking-SDKs. Alle Aufnahmen bleiben ausschließlich auf Ihrem iPhone." }
         ],
-        noticeTitle: "说明与边界提示",
-        noticeBody: "本应用基于消费级 iPhone 麦克风进行相对声级估算与事件留痕，所生成的 PDF/ZIP 噪音留痕与沟通报告、SHA-256 哈希及 NTP 参考时间仅用于个人记录与物业/邻里沟通参考，不构成专业 1 级声级计检定、CMA 检测报告或官方公证意见。",
-        privacy: "隐私政策",
-        support: "技术支持与 FAQ",
-        terms: "使用条款"
+        noticeTitle: "Transparenter technischer Hinweis",
+        noticeBody: "NoiseGuard arbeitet im aktiven Vordergrund mit eingeschaltetem Display (beim Sperren oder Wechseln in den Hintergrund beendet iOS die Aufnahme) und dokumentiert jede Unterbrechung als Erfassungslücke. Die kostenlose Version speichert bis zu 3 Clips pro Nachtzyklus (Mittag bis Mittag). Relative dB-Werte dienen nur als persönliche Referenz und ersetzen kein geeichtes Schallpegelmessgerät der Klasse 1.",
+        privacy: "Datenschutz",
+        support: "Support & FAQ",
+        terms: "Nutzungsbedingungen"
       },
-      "zh-Hant": {
-        htmlLang: "zh-Hant",
-        docTitle: "噪音哨兵（NoiseGuard）— 臥室版行車記錄器",
-        badge: "iOS 17+ · 100% 本機處理 · 無自動續訂",
-        title: "噪音哨兵 · NoiseGuard",
-        subtitle: "如同行車記錄器般在臥室默默守護：突發腳步重擊或拖拉聲響起瞬間，自動將前 15 秒原音或參考時間浮水印影片一併留存。原始低頻收音、雙軌回放、整夜溫控護航與 PDF/ZIP 溝通紀錄報告，全程純本機不上傳。",
-        cta: "前往 App Store 下載",
-        ctaMeta: "核心監測免費 · 可選 30 天暢享包或永久買斷 · 絕無自動續訂",
+      "fr": {
+        htmlLang: "fr",
+        docTitle: "NoiseGuard — Enregistreur de bruits basse fréquence",
+        badge: "iOS 17+ · 100 % sur l'appareil · Sans abonnement",
+        title: "NoiseGuard — Journal de bruits",
+        subtitle: "Enregistreur au premier plan (écran allumé) pour les bruits de pas, chocs ou meubles la nuit : capture les 15 secondes précédant le déclenchement, préserve les basses fréquences 60–300 Hz, journalise les coupures et exporte des rapports PDF/ZIP en local.",
+        cta: "Télécharger dans l'App Store",
+        ctaMeta: "Gratuit jusqu'à 3 clips/nuit · Pass 30 jours ou Pro à vie · Zéro renouvellement automatique",
         cards: [
-          { tag: "15 秒回溯", title: "突發異響前 15 秒自動補錄", body: "動態適應冷氣與電扇底噪，樓板撞擊或拉椅聲響起瞬間自動拼接前 15 秒，不再來不及按錄影。" },
-          { tag: "60–300Hz", title: "原始低頻收音模式", body: "採用 iOS Measurement 原始收音模式，避開系統通話降噪對低頻腳步與樓板震動的壓縮。" },
-          { tag: "雙軌分離", title: "原始檔案與試聽增強分離", body: "重播時可即時開啟低頻增強聽清細節，同時完整保留未經修飾的原始 WAV/MOV 檔案供匯出核對。" },
-          { tag: "整夜守護", title: "過熱保護與防烙印黑屏", body: "OLED 極黑防烙印畫面，機身發熱或低電量自動降級為純音訊，來電與鬧鐘中斷後安全落盤並續錄。" },
-          { tag: "溝通報告", title: "PDF / ZIP 噪音留痕報告", body: "彙整完整時間軸、頻段摘要、SHA-256 檔案雜湊值與 NTP 參考時間，協助與管委會或鄰居理性溝通。" },
-          { tag: "隱私至上", title: "100% 純本機，零雲端上傳", body: "免註冊帳號、無雲端伺服器、無廣告、無第三方追蹤，所有錄音錄影皆完全保留於您的 iPhone。" }
+          { tag: "Pré-tampon", title: "Capture rétroactive de 15 secondes", body: "Met en mémoire tampon au premier plan et assemble automatiquement les 15 secondes précédant un choc soudain dans le clip sauvegardé." },
+          { tag: "60–300Hz", title: "Audio basse fréquence brut", body: "Utilise le mode Measurement d'iOS afin d'éviter la réduction de bruit vocale qui atténue les chocs de plafond et les vibrations basses." },
+          { tag: "Double piste", title: "Original brut + Amplificateur d'écoute", body: "Réécoutez les chocs discrets grâce au filtre temps réel tout en laissant le fichier WAV/MOV d'origine strictement intact." },
+          { tag: "Veille", title: "Premier plan & protections", body: "Écran sombre OLED actif au premier plan, bascule vidéo vers audio seul en cas de chaleur ou batterie faible, pause si le stockage manque et journalisation transparente des interruptions." },
+          { tag: "Rapports", title: "Journaux PDF & ZIP", body: "Exportez un tableau chronologique avec empreintes SHA-256 et horodatage NTP optionnel pour dialoguer calmement avec votre syndic ou propriétaire." },
+          { tag: "Privé", title: "100 % local, zéro cloud", body: "Sans compte, sans serveur cloud, sans pub ni SDK de suivi. Tous vos fichiers restent uniquement dans votre iPhone." }
         ],
-        noticeTitle: "技術邊界與免責說明",
-        noticeBody: "本應用係利用消費級 iPhone 麥克風進行相對音量紀錄與事件留痕，產出之 PDF/ZIP 溝通報告、SHA-256 校驗與 NTP 參考時間僅供個人紀錄與社區管委會溝通參考，不替代校正級噪音計、專業聲學檢測或官方公證。",
-        privacy: "隱私權政策",
-        support: "技術支援與 FAQ",
-        terms: "使用條款"
+        noticeTitle: "Notice technique transparente",
+        noticeBody: "NoiseGuard nécessite une surveillance au premier plan écran allumé (iOS interrompt la capture si l'écran est verrouillé ou en arrière-plan) et enregistre toute interruption comme lacune de couverture. La version gratuite sauvegarde jusqu'à 3 clips par cycle nocturne (midi à midi). Les valeurs en dB relatifs ne remplacent pas un sonomètre étalonné de classe 1 ni un constat officiel.",
+        privacy: "Confidentialité",
+        support: "Support & FAQ",
+        terms: "Conditions d'utilisation"
+      },
+      "es": {
+        htmlLang: "es",
+        docTitle: "NoiseGuard — Registro de clips de ruido de baja frecuencia",
+        badge: "iOS 17+ · 100 % en el dispositivo · Sin suscripciones",
+        title: "NoiseGuard — Registro de ruido",
+        subtitle: "Registro en primer plano con pantalla encendida para pisadas, golpes o arrastre de muebles nocturnos: guarda los 15 segundos previos al evento, preserva graves de 60–300 Hz, registra interrupciones con transparencia y exporta informes PDF/ZIP localmente.",
+        cta: "Descargar en el App Store",
+        ctaMeta: "Gratis hasta 3 clips/noche · Pase de 30 días o Pro de por vida · Sin renovación automática",
+        cards: [
+          { tag: "Pre-grabación", title: "Búfer circular de 15 segundos", body: "Almacena en memoria mientras vigila en primer plano y une los 15 segundos previos a un golpe repentino en cada clip guardado." },
+          { tag: "60–300Hz", title: "Audio bruto de baja frecuencia", body: "Usa el modo Measurement de iOS para evitar la supresión de ruido vocal que atenúa golpes de techo y vibraciones graves." },
+          { tag: "Doble pista", title: "Original intacto + Mejora de escucha", body: "Escucha golpes suaves con refuerzo en tiempo real mientras el archivo WAV/MOV original permanece completamente intacto." },
+          { tag: "Nocturno", title: "Primer plano y límites de seguridad", body: "Modo oscuro OLED en primer plano, cambio automático de vídeo a solo audio por calor o batería baja, pausa por poco almacenamiento y registro de huecos de cobertura ante interrupciones." },
+          { tag: "Informes", title: "Registros PDF y ZIP", body: "Exporta tablas cronológicas con hashes SHA-256 y referencia horaria NTP opcional para conversar con calma con tu casero o comunidad." },
+          { tag: "Privacidad", title: "100 % local, cero nube", body: "Sin cuentas, sin subidas a la nube, sin anuncios ni SDKs de rastreo. Todas las grabaciones permanecen solo en tu iPhone." }
+        ],
+        noticeTitle: "Aviso técnico transparente",
+        noticeBody: "NoiseGuard requiere monitorización en primer plano con pantalla encendida (iOS pausa la captura al bloquear o pasar a segundo plano) y registra cualquier interrupción como hueco de cobertura. El plan gratuito guarda hasta 3 clips por ciclo nocturno (de mediodía a mediodía). Las lecturas relativas de dB son solo referencia personal y no sustituyen a un sonómetro calibrado de Clase 1 ni a una medición oficial.",
+        privacy: "Privacidad",
+        support: "Soporte y FAQ",
+        terms: "Términos de uso"
       },
       "ja": {
         htmlLang: "ja",
-        docTitle: "NoiseGuard（騒音ガード）— 寝室のドライブレコーダー",
+        docTitle: "NoiseGuard（騒音ガード）— 低周波騒音クリップ記録アプリ",
         badge: "iOS 17+ · 100% 端末内完結 · サブスクなし",
         title: "NoiseGuard · 騒音ガード",
-        subtitle: "上の階からの足音やドスンという衝撃音が鳴った瞬間、さかのぼって直前15秒を自動保存。60–300Hz低音収音、オリジナル／聴き取り強調の2トラック再生、夜間発熱保護、管理会社への相談向けPDF/ZIPレポートまでiPhone内で完結します。",
+        subtitle: "画面オン・フォアグラウンド監視で、上の階からの足音や衝撃音の直前15秒を自動結合保存。60–300Hzの低音収音、2トラック再生、中断時のカバー空白ログ、PDF/ZIP相談資料出力までiPhone内で完結します。",
         cta: "App Store でダウンロード",
-        ctaMeta: "基本記録は無料 · 30日パスまたは買い切りPro · 自動更新サブスク一切なし",
+        ctaMeta: "無料版は毎晩3件まで保存 · 30日パスまたは買い切りPro · 自動更新サブスクなし",
         cards: [
-          { tag: "15秒遡り", title: "衝撃音の直前15秒を自動保存", body: "エアコン等の生活音を自動学習し、突発的な足音や物音を検知した瞬間に直前15秒を遡って結合保存します。" },
-          { tag: "60–300Hz", title: "低音・振動に特化した生録音", body: "iOSのMeasurementモードにより音声向けノイズ除去を回避し、床衝撃音や低周波の響きをありのまま記録します。" },
+          { tag: "15秒遡り", title: "衝撃音の直前15秒を自動結合", body: "フォアグラウンド監視中にメモリへ常時バッファし、突発的な足音や物音を検知した瞬間に直前15秒を結合して保存します。" },
+          { tag: "60–300Hz", title: "低音・振動に特化した生収音", body: "iOSのMeasurementモードにより音声向けノイズ抑制を避け、床衝撃音や低周波の響きをそのまま記録します。" },
           { tag: "2トラック", title: "原本保持 ＋ 聴き取り強調再生", body: "再生時は低音ブーストで小さな物音も確認でき、元のWAV/MOV原本ファイル自体は一切改変せず保持します。" },
-          { tag: "夜間保護", title: "発熱・バッテリー・焼付き対策", body: "OLED暗転ガードに加え、発熱や低残量時は音声のみへ安全に自動切替。着信やアラーム時も途中保存して復帰します。" },
-          { tag: "相談資料", title: "PDF / ZIP 騒音ログ出力", body: "時系列ログ、周波数サマリー、SHA-256ハッシュ、NTP参照時刻をまとめた資料で管理会社への相談をスムーズに。" },
+          { tag: "夜間保護", title: "フォアグラウンド監視・保護停止と空白ログ", body: "OLED暗転画面で自動ロックを抑止。発熱・低残量時は音声のみへ切替、空き容量不足時は安全に一時停止し、中断区間をカバー空白として記録します。" },
+          { tag: "相談資料", title: "PDF / ZIP 騒音ログ出力", body: "時系列ログ、周波数サマリー、SHA-256ハッシュ、任意NTP参照時刻をまとめた資料で管理会社への相談をスムーズに。" },
           { tag: "完全ローカル", title: "クラウド送信ゼロのプライバシー設計", body: "アカウント登録不要・クラウド保存なし・広告や追跡SDKなし。すべての記録はあなたのiPhone内だけに保存されます。" }
         ],
-        noticeTitle: "技術的な仕様と免責事項",
-        noticeBody: "本アプリの相対デシベル値・周波数表示・PDF/ZIPログ（SHA-256およびNTP参照時刻を含む）は、iPhone内蔵マイクを用いた個人記録および管理会社・近隣との冷静な相談のための参考資料です。検定付き騒音計による公式測定や法的鑑定・公証の代替となるものではありません。",
+        noticeTitle: "技術仕様と免責事項",
+        noticeBody: "本アプリは画面オン・フォアグラウンド監視を前提としており、ロックやバックグラウンド移行・着信・容量不足による中断はカバー空白としてタイムラインに記録されます。無料版の保存上限は正午〜翌日正午の1サイクルあたり3件です。相対デシベル値およびレポートは個人記録・相談の参考資料であり、検定付き1級騒音計や法的公証の代替ではありません。",
         privacy: "プライバシーポリシー",
         support: "サポート・FAQ",
         terms: "利用規約"
       },
       "ko": {
         htmlLang: "ko",
-        docTitle: "NoiseGuard (소음 가드) — 침실용 블랙박스",
+        docTitle: "NoiseGuard (소음 가드) — 저주파 소음 클립 로거",
         badge: "iOS 17+ · 100% 기기 내 처리 · 자동결제 없음",
         title: "NoiseGuard · 소음 가드",
-        subtitle: "갑작스러운 윗집 발망치와 쿵쿵 소리가 울리는 순간, 직전 15초까지 자동으로 되감아 저장합니다. 60–300Hz 저주파 원음 수음, 원음/청취 강화 듀얼 트랙, 밤샘 발열 보호, 관리사무소 소통용 PDF/ZIP 리포트까지 모두 내 아이폰 안에서만 처리됩니다.",
+        subtitle: "화면 켜짐 포그라운드 감시로 갑작스러운 발망치·충격음 직전 15초를 자동 결합 저장합니다. 60–300Hz 저주파 원음 수음, 듀얼 트랙 재생, 중단 구간 투명 기록, PDF/ZIP 소통 리포트까지 기기 내에서 완결됩니다.",
         cta: "App Store에서 다운로드",
-        ctaMeta: "핵심 녹음 무료 · 30일 패스 또는 평생 소장 Pro · 자동갱신 구독 없음",
+        ctaMeta: "무료 밤당 3클립 저장 · 30일 패스 또는 평생 소장 Pro · 자동갱신 구독 없음",
         cards: [
-          { tag: "15초 역추적", title: "충격음 직전 15초 자동 결합", body: "에어컨·공기청정기 배경소음은 기준선으로 흡수하고, 발망치나 가구 끄는 소리가 나면 직전 15초를 자동으로 이어 붙여 저장합니다." },
-          { tag: "60–300Hz", title: "저주파 원음 측정 모드", body: "iOS Measurement 모드로 통화용 노이즈 캔슬링을 우회해, 기존 녹음기에서 깎여 나가던 쿵쿵 진동음을 선명하게 남깁니다." },
-          { tag: "듀얼 트랙", title: "원본 보존 + 저주파 청취 강화", body: "재생 시 저주파 강화로 미세한 울림을 쉽게 확인하되, 원본 WAV/MOV 파일은 단 1비트도 수정하지 않고 분리 보관합니다." },
-          { tag: "밤샘 보호", title: "발열·배터리·번인 자동 보호", body: "OLED 번인 방지 다크 가드와 발열·저전력 시 자동 오디오 전환, 전화·알람 중단 시 안전 저장 및 자동 복구를 지원합니다." },
-          { tag: "소통 리포트", title: "PDF / ZIP 소음 기록 리포트", body: "시간대별 이벤트 목록, SHA-256 무결성 해시, NTP 기준 시각을 정리해 관리사무소나 이웃과의 차분한 소통 자료로 활용하세요." },
-          { tag: "100% 로컬", title: "클라우드 업로드 없는 프라이버시", body: "회원가입, 외부 서버, 광고, 추적 SDK가 전혀 없습니다. 모든 녹음과 영상 기록은 오직 사용자 기기 안에만 저장됩니다." }
+          { tag: "15초 역추적", title: "충격음 직전 15초 자동 결합", body: "포그라운드 감시 중 메모리에 연속 버퍼링하여 발망치나 가구 끄는 소리가 감지되면 직전 15초를 자동으로 이어 저장합니다." },
+          { tag: "60–300Hz", title: "저주파 원음 측정 모드", body: "iOS Measurement 모드로 음성 중심 노이즈 억제를 피해 60–300Hz 바닥 충격음과 저주파 진동을 원음 그대로 보존합니다." },
+          { tag: "듀얼 트랙", title: "원본 보존 + 저주파 청취 강화", body: "재생 시 저주파 강화 필터로 작은 울림을 확인하되, 원본 WAV/MOV 파일은 수정하지 않고 분리 보관합니다." },
+          { tag: "밤샘 보호", title: "포그라운드 보호 및 공백 기록", body: "OLED 다크 가드로 화면 꺼짐을 방지하며 발열·저전력 시 오디오 전환, 저장공간 부족 시 안전 일시중지 및 중단 구간 공백 기록을 제공합니다." },
+          { tag: "소통 리포트", title: "PDF / ZIP 소음 기록 리포트", body: "시간대별 이벤트 목록, SHA-256 무결성 해시, 선택적 NTP 기준 시각을 정리해 관리사무소·이웃 소통 자료로 활용할 수 있습니다." },
+          { tag: "100% 로컬", title: "클라우드 업로드 없는 프라이버시", body: "회원가입, 외부 서버, 광고, 추적 SDK가 전혀 없으며 모든 기록은 사용자의 iPhone 로컬에만 저장됩니다." }
         ],
-        noticeTitle: "정확한 안내 및 유의사항",
-        noticeBody: "본 앱의 상대 데시벨 수치, 주파수 차트 및 PDF/ZIP 소통 리포트(SHA-256 해시·NTP 기준 시각 포함)는 소비자용 iPhone 마이크 기반의 개인 기록 및 관리사무소·이웃 소통 참고용입니다. 국가 공인 1급 소음계 측정이나 법적 공증·감정서를 대체하지 않습니다.",
+        noticeTitle: "정확한 동작 범위 및 유의사항",
+        noticeBody: "NoiseGuard는 화면이 켜진 포그라운드 감시가 필요하며(잠금·백그라운드 전환·통화·저장공간 부족 시 중단 구간을 커버리지 공백으로 기록), 무료 버전은 정오~익일 정오 기준 밤당 최대 3클립을 저장합니다. 상대 데시벨 수치와 리포트는 개인 기록 및 소통 참고용이며 공인 1급 소음계나 법적 공증을 대체하지 않습니다.",
         privacy: "개인정보 처리방침",
         support: "고객지원 및 FAQ",
         terms: "이용약관"
+      },
+      "zh-Hant": {
+        htmlLang: "zh-Hant",
+        docTitle: "噪音哨兵（NoiseGuard）— 低頻噪音片段紀錄器",
+        badge: "iOS 17+ · 100% 本機處理 · 無自動續訂",
+        title: "噪音哨兵 · NoiseGuard",
+        subtitle: "採前景亮屏值守模式，於突發腳步重擊或拖拉聲響起時自動拼接前 15 秒原音；支援 60–300Hz 原始低頻收音、雙軌回放、中斷覆蓋缺口紀錄與本機 PDF/ZIP 溝通報告。",
+        cta: "前往 App Store 下載",
+        ctaMeta: "免費每夜可存 3 段 · 可選 30 天暢享包或永久買斷 · 絕無自動續訂",
+        cards: [
+          { tag: "15 秒回溯", title: "突發異響前 15 秒自動補錄", body: "前景值守期間持續於記憶體循環緩衝，樓板撞擊或拉椅聲響起時自動拼接前 15 秒存成獨立片段。" },
+          { tag: "60–300Hz", title: "原始低頻收音模式", body: "採用 iOS Measurement 原始收音模式，避開針對人聲的降噪濾波，保留低頻腳步與結構震動。" },
+          { tag: "雙軌分離", title: "原始檔案與試聽增強分離", body: "重播時可即時開啟低頻增強聽清細節，同時完整保留未經修飾的原始 WAV/MOV 檔案供匯出核對。" },
+          { tag: "前景護航", title: "溫控降級、低空間暫停與缺口紀錄", body: "OLED 極黑防烙印畫面保持前景亮屏，發熱或低電量自動轉純音訊，儲存空間不足時安全暫停，並如實記錄中斷造成的覆蓋缺口。" },
+          { tag: "溝通報告", title: "PDF / ZIP 噪音留痕報告", body: "彙整時間軸、頻段摘要、SHA-256 檔案雜湊值與選用之 NTP 參考時間，協助與管委會或鄰居理性溝通。" },
+          { tag: "隱私至上", title: "100% 純本機，零雲端上傳", body: "免註冊帳號、無雲端伺服器、無廣告、無第三方追蹤，所有錄音錄影皆保留於您的 iPhone。" }
+        ],
+        noticeTitle: "技術邊界與免責說明",
+        noticeBody: "本應用需於前景亮屏執行（鎖屏或退至背景將依系統機制收尾當前片段並記錄覆蓋缺口）；免費版每夜（依當地中午至次日中午計）最多儲存 3 段片段，達上限後僅監看不再存新片段。分貝讀數與報告僅供個人紀錄與溝通參考，不替代校正級噪音計或官方公證。",
+        privacy: "隱私權政策",
+        support: "技術支援與 FAQ",
+        terms: "使用條款"
+      },
+      "zh-Hans": {
+        htmlLang: "zh-CN",
+        docTitle: "噪音哨兵（NoiseGuard）— 低频噪音片段记录仪",
+        badge: "iOS 17+ · 100% 纯本地 · 拒绝自动续费",
+        title: "噪音哨兵 · NoiseGuard",
+        subtitle: "采用前台亮屏值守模式，突发脚步重击或拖拽声触发时自动拼接前 15 秒原音；保留 60–300Hz 原始低频声波，支持双轨回放、中断覆盖缺口记录与纯本地 PDF/ZIP 沟通报告。",
+        cta: "前往 App Store 下载",
+        ctaMeta: "免费每夜可存 3 段 · 可选 30 天畅享包或永久买断 · 无任何自动续费",
+        cards: [
+          { tag: "15 秒回溯", title: "突发异响前 15 秒自动拼接", body: "前台值守期间持续在内存循环缓冲，撞击声或拖拽声触发时自动拼回前 15 秒保存为独立片段。" },
+          { tag: "60–300Hz", title: "原始低频拾音模式", body: "启用 iOS Measurement 原始录音模式，避开人声降噪对低频脚步咚咚声与楼板共振的衰减。" },
+          { tag: "双轨区分", title: "原始原件 + 试听增强分离", body: "回放时可开启低频增强听清细节，同时始终保持未修饰的原始 WAV/MOV 文件完全独立，导出默认附带原始原件。" },
+          { tag: "前台护航", title: "温控降级、低空间暂停与缺口记录", body: "极黑防烧屏界面保持前台常亮；机身升温或低电量自动降级为纯音频，剩余存储不足时安全暂停，并如实记录所有中断造成的覆盖缺口。" },
+          { tag: "沟通记录", title: "PDF / ZIP 噪音留痕报告", body: "一键整理时间线表格、频段摘要、SHA-256 完整性校验与可选 NTP 参考时间，便于与物业或邻居理性沟通。" },
+          { tag: "隐私优先", title: "100% 本机存储，零云端上传", body: "无需注册账号，无云端服务器、无广告、无第三方追踪 SDK，所有音视频记录仅存于您的 iPhone。" }
+        ],
+        noticeTitle: "说明与边界提示",
+        noticeBody: "本应用需保持前台亮屏运行（锁屏或切入后台会按系统机制收尾当前片段并记录覆盖缺口）；免费版每夜（按本地中午至次日中午周期计算）最多保存 3 段片段，满额后仅监测不保存新片段。相对分贝读数与 PDF/ZIP 报告仅用于个人记录与沟通参考，不构成专业 1 级声级计检定、CMA 检测报告或官方公证意见。",
+        privacy: "隐私政策",
+        support: "技术支持与 FAQ",
+        terms: "使用条款"
       }
     };
 
+    function normalizeLang(raw) {
+      if (!raw) return null;
+      const l = raw.trim().toLowerCase().replace(/_/g, "-");
+      if (l === "zh-hant" || l.startsWith("zh-hant-") || l === "zh-tw" || l === "zh-hk" || l === "zh-mo") return "zh-Hant";
+      if (l === "zh-hans" || l.startsWith("zh-hans-") || l === "zh-cn" || l === "zh-sg" || l === "zh") return "zh-Hans";
+      if (l.startsWith("de")) return "de";
+      if (l.startsWith("fr")) return "fr";
+      if (l.startsWith("es")) return "es";
+      if (l.startsWith("ja")) return "ja";
+      if (l.startsWith("ko")) return "ko";
+      if (l.startsWith("en")) return "en";
+      return null;
+    }
+
     function detectLang() {
-      const params = new URLSearchParams(window.location.search);
-      const q = params.get("lang");
-      if (q && I18N[q]) return q;
-      const saved = localStorage.getItem("ng_lang");
-      if (saved && I18N[saved]) return saved;
+      const q = normalizeLang(new URLSearchParams(window.location.search).get("lang"));
+      if (q) return q;
+      const saved = normalizeLang(localStorage.getItem("ng_lang"));
+      if (saved) return saved;
       const navs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"];
       for (const raw of navs) {
-        const l = raw.toLowerCase();
-        if (l.startsWith("zh-hant") || l.includes("tw") || l.includes("hk") || l.includes("mo")) return "zh-Hant";
-        if (l.startsWith("zh")) return "zh-Hans";
-        if (l.startsWith("ja")) return "ja";
-        if (l.startsWith("ko")) return "ko";
-        if (l.startsWith("en")) return "en";
+        const hit = normalizeLang(raw);
+        if (hit) return hit;
       }
       return "en";
     }
 
-    function applyLang(lang) {
-      const t = I18N[lang] || I18N["en"];
-      localStorage.setItem("ng_lang", lang);
+    function applyLang(lang, updateUrl) {
+      const code = I18N[lang] ? lang : "en";
+      const t = I18N[code];
+      try { localStorage.setItem("ng_lang", code); } catch (_) {}
       document.documentElement.lang = t.htmlLang;
       document.title = t.docTitle;
       document.getElementById("badge").textContent = t.badge;
@@ -388,24 +474,24 @@
       document.getElementById("linkPrivacy").textContent = t.privacy;
       document.getElementById("linkSupport").textContent = t.support;
       document.getElementById("linkTerms").textContent = t.terms;
-      document.getElementById("linkPrivacy").href = "./privacy.html?lang=" + encodeURIComponent(lang);
-      document.getElementById("linkSupport").href = "./support.html?lang=" + encodeURIComponent(lang);
-      document.getElementById("linkTerms").href = "./terms.html?lang=" + encodeURIComponent(lang);
-
-      const cardsEl = document.getElementById("cards");
-      cardsEl.innerHTML = t.cards.map(c =>
+      document.getElementById("linkPrivacy").href = "./privacy.html?lang=" + encodeURIComponent(code);
+      document.getElementById("linkSupport").href = "./support.html?lang=" + encodeURIComponent(code);
+      document.getElementById("linkTerms").href = "./terms.html?lang=" + encodeURIComponent(code);
+      document.getElementById("cards").innerHTML = t.cards.map(c =>
         `<div class="card"><span class="card-tag">${c.tag}</span><h2>${c.title}</h2><p>${c.body}</p></div>`
       ).join("");
-
-      document.querySelectorAll(".lang-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.lang === lang);
-      });
+      document.querySelectorAll(".lang-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.lang === code));
+      if (updateUrl && window.history && window.history.replaceState) {
+        const u = new URL(window.location.href);
+        u.searchParams.set("lang", code);
+        window.history.replaceState({}, "", u.toString());
+      }
     }
 
     document.querySelectorAll(".lang-btn").forEach(btn => {
-      btn.addEventListener("click", () => applyLang(btn.dataset.lang));
+      btn.addEventListener("click", () => applyLang(btn.dataset.lang, true));
     });
-    applyLang(detectLang());
+    applyLang(detectLang(), false);
   </script>
 </body>
 </html>
